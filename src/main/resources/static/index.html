@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ResolveDesk</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="preload" as="font" href="/inter.woff2" crossorigin />
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/lucide.min.js"></script>
+    <script defer src="/chart.umd.js"></script>
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <aside id="sidebar">
+      <div class="brand"><img src="/mark.svg" alt="" /> <span>ResolveDesk</span></div>
+      <nav aria-label="Workspace">
+        <small>Workspace</small>
+        <a href="#overview" aria-label="Overview" title="Overview"
+          ><i data-lucide="layout-dashboard"></i><span>Overview</span></a
+        >
+        <a href="#tickets" aria-label="All Tickets" title="All Tickets"
+          ><i data-lucide="ticket"></i><span>All Tickets</span></a
+        >
+        <a href="#employees" aria-label="Employees" title="Employees"
+          ><i data-lucide="users"></i><span>Employees</span></a
+        >
+        <a href="#reports" aria-label="Reports" title="Reports"
+          ><i data-lucide="chart-no-axes-column"></i><span>Reports</span></a
+        >
+      </nav>
+      <div class="foot">
+        <button class="ghost" id="collapse" title="Collapse sidebar" aria-label="Collapse sidebar">
+          <i data-lucide="panel-left-close"></i><span>Collapse sidebar</span>
+        </button>
+        <div class="workspace">
+          <div class="tile"><i data-lucide="building-2"></i></div>
+          <span>IT Operations<small>Local workspace</small></span
+          ><span class="version">v1.0</span>
+        </div>
+      </div>
+    </aside>
+    <div id="shade" hidden></div>
+    <div id="shell">
+      <header>
+        <button id="menu" class="ghost icon" aria-label="Open navigation">
+          <i data-lucide="menu"></i>
+        </button>
+        <div class="crumb">
+          <i data-lucide="panels-top-left"></i> Workspace <i data-lucide="chevron-right"></i
+          ><strong id="current"></strong>
+        </div>
+        <button class="searchbox" id="global" aria-label="Search tickets">
+          <i data-lucide="search"></i><span>Search tickets...</span><kbd>Ctrl K</kbd>
+        </button>
+        <button class="primary" data-act="new" title="New ticket (N)">
+          <i data-lucide="plus"></i>New ticket
+        </button>
+      </header>
+      <main id="view" tabindex="-1"></main>
+    </div>
+    <dialog id="panel" aria-labelledby="panelTitle"></dialog>
+    <dialog id="confirm" aria-labelledby="question"></dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>
