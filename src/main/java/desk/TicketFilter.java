@@ -35,7 +35,8 @@ class TicketFilter {
             conditions.add("(LOCATE(?, title) OR LOCATE(?, name) OR LOCATE(?, CONCAT('RD-', ticket_id)))");
             values.add(term);
             values.add(term);
-            values.add(term.startsWith("#") ? term.substring(1) : term);
+            // An empty search string would match every ID in MySQL's LOCATE.
+            values.add(term.startsWith("#") && term.length() > 1 ? term.substring(1) : term);
         }
         if ("true".equals(query.get("urgent")))
             conditions.add("status <> 'Resolved' AND priority IN ('Critical','High')");

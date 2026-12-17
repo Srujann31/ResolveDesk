@@ -45,6 +45,10 @@ public class ApiChecks {
         check(count(dashboard,"resolved")==28 && count(dashboard.getAsJsonObject("status"),"Open")==14, "status");
         check(count(dashboard.getAsJsonObject("urgent"),"total")==9,"attention");
         check(count(get("tickets?q=RD-1050"),"total")==1,"ID");
+        check(count(get("tickets?q=%23"),"total")==0,"literal # must not match every ID");
+        var byNumber = get("tickets?q=%231050");
+        check(count(byNumber,"total")==1 && count(byNumber.getAsJsonArray("items").get(0).getAsJsonObject(),"ticketId")==1050,
+              "#1050 finds ticket 1050");
         check(count(get("tickets?q=VPN"),"total")==3,"title");
         check(count(get("tickets?q=Maya%20Chen"),"total")==4,"name");
         check(count(get("tickets?priority=High&department=Finance&category=Network&status=Open&q=Wi-Fi"),"total")==1,"combined");
