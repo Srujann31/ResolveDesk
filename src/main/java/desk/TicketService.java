@@ -9,9 +9,14 @@ public class TicketService {
     static final List<String> STATUSES = List.of("Open","In Progress","Resolved");
     static final List<String> DEPARTMENTS = List.of("Engineering","Human Resources","Finance","Operations","Sales");
 
+    private static boolean isBlank(String text) {
+        // Java's isWhitespace excludes nonbreaking spaces found in pasted text.
+        return text.codePoints().allMatch(c -> Character.isWhitespace(c) || Character.isSpaceChar(c));
+    }
+
     static String required(JsonObject body, String key, int max) {
         JsonElement value = body.get(key);
-        if (!(value instanceof JsonPrimitive p) || !p.isString() || p.getAsString().isBlank())
+        if (!(value instanceof JsonPrimitive p) || !p.isString() || isBlank(p.getAsString()))
             throw new Problem(key, "This field is required.");
         String text = p.getAsString().strip();
         if (text.length() > max || text.indexOf(0) >= 0)
@@ -39,7 +44,7 @@ public class TicketService {
             JsonElement notes = data.get("resolutionNotes");
             if (!(notes instanceof JsonPrimitive n) || !n.isString())
                 throw new Problem("resolutionNotes", "Enter text.");
-            if (!n.getAsString().isBlank()) ticket.setResolutionNotes(required(data,"resolutionNotes",4000));
+            if (!isBlank(n.getAsString())) ticket.setResolutionNotes(required(data,"resolutionNotes",4000));
         }
         return ticket;
     }

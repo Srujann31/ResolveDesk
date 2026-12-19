@@ -97,7 +97,7 @@ public class ApiChecks {
         data.addProperty("category","Hardware");
         for (String key : new String[]{"title","description","category","priority","employeeId"}) {
             var invalid = data.deepCopy();
-            invalid.addProperty(key,"  ");
+            invalid.addProperty(key, key.equals("description") ? " \u00a0 " : "  ");
             request("tickets","POST",invalid.toString(),400);
         }
         for (String key : new String[]{"priority","category","title","employeeId"}) {
