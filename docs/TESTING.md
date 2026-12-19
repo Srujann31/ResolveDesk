@@ -61,7 +61,7 @@ $env:DESK_TEST_DB = 'yes'
 java -cp "target/test-classes;target/classes;target/dependency/*" desk.ApiChecks
 ```
 
-The final line should read `67 checks passed`. A failure names the check. Inspect the first failure before rerunning. A stopped run can leave a test ticket. Use another fresh sample if needed.
+The final line should read `71 checks passed`. This includes searches for a literal `#` and the ticket number `#1050`. A failure names the check. Inspect the first failure before rerunning. A stopped run can leave a test ticket. Use another fresh sample if needed.
 
 ## Manual checklist for the next change
 
