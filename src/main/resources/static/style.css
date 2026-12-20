@@ -420,7 +420,8 @@ header {
 .searchbox kbd {
   margin-left: auto;
 }
-#menu {
+#menu,
+#closeNav {
   display: none;
 }
 main {
@@ -1109,6 +1110,15 @@ dd {
   }
   #menu {
     display: flex;
+  }
+  .brand {
+    padding-right: 12px;
+  }
+  #closeNav {
+    display: flex;
+    width: 40px;
+    height: 40px;
+    margin-left: auto;
   }
   #collapse {
     display: none;

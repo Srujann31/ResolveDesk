@@ -77,3 +77,4 @@ The final line should read `67 checks passed`. A failure names the check. Inspec
 - [ ] Apply a single-day interval, a range without tickets and a reversed interval. Verify the average and CSV rows. Reset to All time.
 - [ ] Confirm that a failed save retains form data. Simulate an unreachable DB using an unused port on a separate app instance. Restart Java and confirm stored changes persist.
 - [ ] Check all links, icon controls, hover hints, Tab order, reduced motion, mobile drawer, table wrapping and the browser console. Compare with the saved captures.
+- [ ] At 390px wide, open navigation and press Shift+Tab from Overview to reach Close navigation. Press Enter. Repeat using Escape and the shaded backdrop. Each dismissal should return focus to Open navigation and reset its aria-expanded value to false.
