@@ -590,13 +590,19 @@ function goTickets(values) {
 }
 function drawer(open) {
   document.body.classList.toggle("open", open);
+  $("#menu").setAttribute("aria-expanded", String(open));
   $("#shade").hidden = !open;
   $("#shell").inert = open;
   $("#sidebar").inert = !open && matchMedia("(max-width:900px)").matches;
   if (open) $("nav a").focus();
 }
+function dismissDrawer() {
+  drawer(false);
+  $("#menu").focus();
+}
 $("#menu").onclick = () => drawer(true);
-$("#shade").onclick = () => drawer(false);
+$("#closeNav").onclick = dismissDrawer;
+$("#shade").onclick = dismissDrawer;
 matchMedia("(max-width:900px)").onchange = () => drawer(false);
 $("nav").onclick = () => drawer(false);
 $("#collapse").onclick = () => {
@@ -610,8 +616,7 @@ $("#collapse").onclick = () => {
 $("#global").onclick = palette;
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && document.body.classList.contains("open")) {
-    drawer(false);
-    $("#menu").focus();
+    dismissDrawer();
   }
   if (panel.open || confirmBox.open || document.body.classList.contains("open")) return;
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
