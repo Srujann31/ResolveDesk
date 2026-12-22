@@ -31,7 +31,8 @@ public class ReportDAO {
     private Map<String,Integer> breakdown(String column) throws SQLException {
         Map<String,Integer> counts = new LinkedHashMap<>();
         // Only internal column names are passed here.
-        String sql = "SELECT " + column + ", COUNT(*)" + TicketDAO.JOIN + RANGE
+        String source = column.equals("department") ? TicketDAO.JOIN : " FROM tickets ";
+        String sql = "SELECT " + column + ", COUNT(*)" + source + RANGE
                 + "GROUP BY " + column + " ORDER BY 2 DESC, 1";
         try (PreparedStatement ps = db.prepareStatement(sql)) {
             dates(ps);
