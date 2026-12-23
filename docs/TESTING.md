@@ -22,6 +22,17 @@ The first mobile pass showed a clipped tab, uneven action alignment and unlabele
 
 **Scope.** No physical phone, macOS Cmd key, Firefox, Safari, full screen reader audit, exhaustive control permutations, load test or simultaneous edit test. No production security assessment. A fresh installation using the interactive Windows installers was not tested. The actual run used portable binaries. The screenshots show sample data as of import.
 
+## Check CSV formatting without MySQL
+
+From the repository root in PowerShell, compile the tests and run [CsvCellChecks](../src/test/java/desk/CsvCellChecks.java) with JDK 21.
+
+```powershell
+mvn.cmd test-compile
+java -cp "target/test-classes;target/classes" desk.CsvCellChecks
+```
+
+Expect `19 CSV cell checks passed`. Each check compares the exact field text returned by `ReportDAO.cell`, including quotes, line breaks and apostrophes before formula-like values. The checks need no database credentials or running server. The HTTP suite below covers the complete export endpoint.
+
 ## Repeat the HTTP checks
 
 Use a **disposable** MySQL instance or a fresh schema named deskqa. Tests write data. Each successful run leaves a fictional employee. The created ticket is deleted. Never run the test against your working database. The checks assume the unmodified sample tickets.
