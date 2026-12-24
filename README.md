@@ -104,7 +104,23 @@ java -cp "target/classes;target/dependency/*" desk.Main
 
 Open [http://127.0.0.1:8080](http://127.0.0.1:8080). Use Ctrl+C to stop a foreground server. Repeat the environment settings in a new terminal. Rebuild after changing source or static files. Internet access is needed for uncached Maven dependencies. Do not open index.html directly.
 
-If Java cannot reach MySQL, check the service and port, then run `mysql.exe --host=127.0.0.1 --user=desk --password resolvedesk` and try `SELECT COUNT(*) FROM tickets;`. Check the grant, schema and DB_URL. For an occupied HTTP port set `$env:PORT='8085'` and visit the matching URL.
+### Verify the connection
+
+Java can serve the page even when MySQL is unavailable. Leave the server running and open a second PowerShell window. This read-only check asks Java for ticket counts through JDBC. If you changed the HTTP port, replace `8080` in the URL.
+
+```powershell
+Invoke-RestMethod -Uri 'http://127.0.0.1:8080/api/dashboard' -ErrorAction Stop |
+    Select-Object total, resolved
+```
+
+| Result | What to check |
+|---|---|
+| `50` total and `28` resolved | The counts match a fresh sample import. They change as you work. |
+| `0` total and `0` resolved | Java can read the database. There are no tickets yet. If you skipped the sample, add an employee first. |
+| Connection refused | Check the Java terminal and use the port printed at startup. If 8080 is occupied, set `$env:PORT='8085'` before starting Java. |
+| HTTP 500 with “Cannot access MySQL” | Check the MySQL service, port and account. Confirm `DB_URL`, `DB_USER` and `DB_PASSWORD` were set in the terminal that launched Java. Restart Java after changing them. |
+
+To check MySQL directly, run `mysql.exe --host=127.0.0.1 --port=3306 --user=desk --password resolvedesk` using your database port. At the MySQL prompt, run `SELECT COUNT(*), COUNT(resolved_at) FROM tickets;`. The two counts should match the API for the same database.
 
 ## HTTP API
 
