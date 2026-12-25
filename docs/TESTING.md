@@ -75,5 +75,6 @@ The final line should read `67 checks passed`. A failure names the check. Inspec
 - [ ] Start deletion, cancel, reopen the same ticket and confirm deletion. Verify its ID returns 404.
 - [ ] Add an employee, attempt a duplicate email, edit the department and check that linked ticket counts match.
 - [ ] Apply a single-day interval, a range without tickets and a reversed interval. Verify the average and CSV rows. Reset to All time.
+- [ ] Edit a report date and choose Export CSV before applying it. Expect a reminder and focus on Apply dates, with no download. Apply the dates, then check that the CSV matches the displayed count.
 - [ ] Confirm that a failed save retains form data. Simulate an unreachable DB using an unused port on a separate app instance. Restart Java and confirm stored changes persist.
 - [ ] Check all links, icon controls, hover hints, Tab order, reduced motion, mobile drawer, table wrapping and the browser console. Compare with the saved captures.

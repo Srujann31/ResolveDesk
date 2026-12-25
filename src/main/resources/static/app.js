@@ -642,6 +642,10 @@ for (const dialog of [panel, confirmBox]) {
   };
 }
 view.oninput = (e) => {
+  if (e.target.matches(".range input")) {
+    $(".range .error").textContent = "";
+    return;
+  }
   if (e.target.name !== "q") return;
   const target = route === "tickets" ? filters : directory;
   target.q = e.target.value;
@@ -668,6 +672,14 @@ view.onsubmit = (e) => {
   refresh();
 };
 async function download(button) {
+  const form = $(".range");
+  if (!form.reportValidity()) return;
+  const dates = Object.fromEntries(new FormData(form));
+  if (query(dates) !== query(range)) {
+    $(".error", form).textContent = "Apply your date changes before exporting.";
+    $(".primary", form).focus();
+    return;
+  }
   button.disabled = true;
   try {
     const res = await fetch("/api/reports.csv?" + query(range));
