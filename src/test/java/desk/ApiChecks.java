@@ -17,8 +17,12 @@ public class ApiChecks {
     }
 
     static String request(String path, String method, String data, int expected) throws Exception {
+        return request(path,method,data,expected,"application/json");
+    }
+
+    static String request(String path, String method, String data, int expected, String contentType) throws Exception {
         var req = HttpRequest.newBuilder(URI.create(BASE + path))
-            .header("Content-Type", "application/json")
+            .header("Content-Type", contentType)
             .method(method, HttpRequest.BodyPublishers.ofString(data)).build();
         var response = CLIENT.send(req, HttpResponse.BodyHandlers.ofString());
         check(response.statusCode() == expected, path + " expected " + expected + ", received " + response.statusCode());
@@ -54,6 +58,10 @@ public class ApiChecks {
         request("tickets/0","GET","",400);
         request("tickets/abc","GET","",400);
         request("tickets/999999","GET","",404);
+        request("tickets","POST","{}",400,";");
+        String validation = request("tickets","POST","{}",400,"application/json ; charset=UTF-8");
+        check(JsonParser.parseString(validation).getAsJsonObject().get("field").getAsString().equals("employeeId"),
+              "JSON with whitespace before charset reaches ticket validation");
         request("tickets","POST","{",400);
         request("tickets","POST","x".repeat(66000),413);
         var reports = get("reports");

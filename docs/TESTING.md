@@ -61,7 +61,7 @@ $env:DESK_TEST_DB = 'yes'
 java -cp "target/test-classes;target/classes;target/dependency/*" desk.ApiChecks
 ```
 
-The final line should read `67 checks passed`. A failure names the check. Inspect the first failure before rerunning. A stopped run can leave a test ticket. Use another fresh sample if needed.
+The final line should read `70 checks passed`. The HTTP checks include a missing media type and whitespace before the JSON charset parameter. A failure names the check. Inspect the first failure before rerunning. A stopped run can leave a test ticket. Use another fresh sample if needed.
 
 ## Manual checklist for the next change
 

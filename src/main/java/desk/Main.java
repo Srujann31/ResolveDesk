@@ -85,7 +85,7 @@ public class Main {
 
     private static JsonObject body(HttpExchange x) throws IOException {
         String type = x.getRequestHeaders().getFirst("Content-Type");
-        if (type == null || !type.split(";")[0].equalsIgnoreCase("application/json"))
+        if (type == null || !type.split(";", 2)[0].strip().equalsIgnoreCase("application/json"))
             throw new Problem(400,"Send a JSON object.");
         byte[] bytes = x.getRequestBody().readNBytes(MAX_BYTES + 1);
         if (bytes.length > MAX_BYTES) throw new Problem(413,"Request is too large.");
