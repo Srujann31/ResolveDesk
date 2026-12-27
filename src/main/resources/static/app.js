@@ -479,7 +479,7 @@ function palette() {
         : empty("No matching tickets", "Try a different title, employee or ID.");
       icons();
     } catch (e) {
-      box.innerHTML = empty(e.message);
+      if (token === generation) box.innerHTML = empty(e.message);
     }
   }
   input.oninput = () => {

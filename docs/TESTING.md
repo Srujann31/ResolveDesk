@@ -69,6 +69,7 @@ The final line should read `67 checks passed`. A failure names the check. Inspec
 - [ ] Open Needs attention, verify priorities and statuses, follow View all, clear filters and navigate with metric buttons.
 - [ ] Search by title, ID and employee. Combine status, department, category and priority. Check counts, ordering, page boundaries and page size.
 - [ ] Search for a nonexistent title. Clear it and confirm the queue returns.
+- [ ] In Ctrl/Cmd+K search, delay one request using a browser test or proxy. Search for `RD-1050` and wait for its result. Return HTTP 500 for the delayed request and verify the result stays visible. Fail the latest search and verify its error appears.
 - [ ] Try Ctrl/Cmd+K, arrows, Enter, Escape and N. Type n inside a form. Verify focus remains in the dialog and returns on close.
 - [ ] Try blank and whitespace-only fields. Create a ticket, verify the derived department and reload.
 - [ ] Edit priority, status and notes. Resolve, edit notes, then reopen. Check timestamps in details and in SQL.
