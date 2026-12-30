@@ -61,7 +61,9 @@ $env:DESK_TEST_DB = 'yes'
 java -cp "target/test-classes;target/classes;target/dependency/*" desk.ApiChecks
 ```
 
-The final line should read `67 checks passed`. A failure names the check. Inspect the first failure before rerunning. A stopped run can leave a test ticket. Use another fresh sample if needed.
+The final line should read `71 checks passed`. A failure names the check. Inspect the first failure before rerunning. A stopped run can leave a test ticket. Use another fresh sample if needed.
+
+The sample has 13 high-priority tickets across all status tabs (3 Open, 3 In Progress and 7 Resolved). Selecting Open keeps those tab counts visible. With one ticket per page, page 2 returns only RD-1034 and the matching total stays at 3.
 
 ## Manual checklist for the next change
 
