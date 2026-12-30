@@ -48,6 +48,14 @@ public class ApiChecks {
         check(count(get("tickets?q=VPN"),"total")==3,"title");
         check(count(get("tickets?q=Maya%20Chen"),"total")==4,"name");
         check(count(get("tickets?priority=High&department=Finance&category=Network&status=Open&q=Wi-Fi"),"total")==1,"combined");
+        var highOpen = get("tickets?priority=High&status=Open&size=1&page=2");
+        var tabs = highOpen.getAsJsonObject("counts");
+        check(count(tabs,"All")==13 && count(tabs,"Open")==3 && count(tabs,"In Progress")==3
+              && count(tabs,"Resolved")==7,"status tabs include all high-priority tickets");
+        check(count(highOpen,"total")==3,"selected status total spans all pages");
+        var rows = highOpen.getAsJsonArray("items");
+        check(rows.size()==1 && count(rows.get(0).getAsJsonObject(),"ticketId")==1034,
+              "second high-priority open ticket");
         var page = get("tickets?sort=oldest&size=5&page=2").getAsJsonArray("items");
         check(page.size()==5 && count(page.get(0).getAsJsonObject(),"ticketId")==1006,"sort and offset");
         request("tickets?sort=invalid","GET","",400);
