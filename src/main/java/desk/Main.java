@@ -116,9 +116,12 @@ public class Main {
                 }
                 case "employees" -> {
                     EmployeeDAO dao = new EmployeeDAO(db);
-                    if (method.equals("GET")) result = id == 0
-                        ? dao.search(params.getOrDefault("q",""),params.getOrDefault("department",""),0)
-                        : dao.get(id);
+                    if (method.equals("GET")) {
+                        String department = params.getOrDefault("department","");
+                        if (id == 0 && !department.isEmpty())
+                            TicketService.choice("department",department,TicketService.DEPARTMENTS);
+                        result = id == 0 ? dao.search(params.getOrDefault("q",""),department,0) : dao.get(id);
+                    }
                     else if (method.equals(id == 0 ? "POST" : "PUT"))
                         result = dao.save(TicketService.employee(body(x)),id);
                     else throw unsupported();
