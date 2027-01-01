@@ -54,6 +54,11 @@ public class ApiChecks {
         request("tickets/0","GET","",400);
         request("tickets/abc","GET","",400);
         request("tickets/999999","GET","",404);
+        var finance = JsonParser.parseString(request("employees?department=Finance","GET","",200)).getAsJsonArray();
+        check(!finance.isEmpty() && finance.asList().stream().allMatch(e ->
+              e.getAsJsonObject().get("department").getAsString().equals("Finance")),"employee department filter");
+        var badDepartment = JsonParser.parseString(request("employees?department=Financce","GET","",400)).getAsJsonObject();
+        check(badDepartment.get("field").getAsString().equals("department"),"invalid employee department field");
         request("tickets","POST","{",400);
         request("tickets","POST","x".repeat(66000),413);
         var reports = get("reports");

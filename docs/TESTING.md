@@ -61,9 +61,11 @@ $env:DESK_TEST_DB = 'yes'
 java -cp "target/test-classes;target/classes;target/dependency/*" desk.ApiChecks
 ```
 
-The final line should read `67 checks passed`. A failure names the check. Inspect the first failure before rerunning. A stopped run can leave a test ticket. Use another fresh sample if needed.
+The final line should read `71 checks passed`. A failure names the check. Inspect the first failure before rerunning. A stopped run can leave a test ticket. Use another fresh sample if needed.
 
 ## Manual checklist for the next change
+
+Employee directory checks also verify that a known department returns matching employees and an unknown department returns HTTP 400 with the department field identified.
 
 - [ ] Start the server and compare Overview totals to `SELECT status, COUNT(*) FROM tickets GROUP BY status;`.
 - [ ] Open Needs attention, verify priorities and statuses, follow View all, clear filters and navigate with metric buttons.
