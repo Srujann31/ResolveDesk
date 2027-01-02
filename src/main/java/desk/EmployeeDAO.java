@@ -14,7 +14,7 @@ public class EmployeeDAO {
             WHERE (? = 0 OR e.employee_id = ?)
               AND (? = '' OR e.department = ?)
               AND (LOCATE(?, e.name) OR LOCATE(?, e.email))
-            GROUP BY e.employee_id ORDER BY e.name
+            GROUP BY e.employee_id ORDER BY e.name, e.employee_id
             """;
         List<Employee> employees = new ArrayList<>();
         try (PreparedStatement ps = db.prepareStatement(sql)) {
