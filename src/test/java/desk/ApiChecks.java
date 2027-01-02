@@ -83,7 +83,23 @@ public class ApiChecks {
         e.addProperty("email","qa-" + UUID.randomUUID() + "@example.com");
         int eid = count(save("employees",e),"employeeId");
         request("employees","POST",e.toString(),409);
+        e.addProperty("email","qa-" + UUID.randomUUID() + "@example.com");
+        int twin = count(save("employees",e),"employeeId");
+        var namesakes = JsonParser.parseString(request("employees?q=Test%20Analyst","GET","",200)).getAsJsonArray();
+        int previousId = 0;
+        boolean foundFirst = false, foundTwin = false, ordered = true;
+        for (var item : namesakes) {
+            var employee = item.getAsJsonObject();
+            if (!employee.get("name").getAsString().equals("Test Analyst")) continue;
+            int currentId = count(employee,"employeeId");
+            ordered &= currentId > previousId;
+            previousId = currentId;
+            foundFirst |= currentId == eid;
+            foundTwin |= currentId == twin;
+        }
+        check(foundFirst && foundTwin && ordered,"same-name employees returned in ID order");
         e.addProperty("department","Sales");
+        e.addProperty("email",get("employees/"+eid).get("email").getAsString());
         save("employees/"+eid,e);
         check(get("employees/"+eid).get("department").getAsString().equals("Sales"),"edit employee");
         e.addProperty("email","broken");
